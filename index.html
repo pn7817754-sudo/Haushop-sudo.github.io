@@ -1,0 +1,158 @@
+echo "# Haushop-sudo.github.io" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/pn7817754-sudo/Haushop-sudo.github.io.git
+git push -u origin main<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Shop Blox Fruits Login</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+/* LOGIN */
+#loginBox{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+    border-radius:8px;
+    border:none;
+    width:200px;
+}
+
+button{
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    width:200px;
+    margin-top:10px;
+    background:#22c55e;
+    font-weight:bold;
+}
+
+/* SHOP */
+#shop{
+    display:none;
+}
+
+header{
+    background:#1e293b;
+    padding:20px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    padding:30px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    width:250px;
+    text-align:center;
+}
+
+.price{
+    color:#22c55e;
+    font-size:20px;
+    margin:10px 0;
+}
+
+.copy{
+    background:#3b82f6;
+    color:white;
+    width:100%;
+}
+
+.buy{
+    background:#22c55e;
+    color:black;
+    width:100%;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox">
+    <h2>🔐 Đăng nhập Shop</h2>
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+    <button onclick="login()">Đăng nhập</button>
+</div>
+
+<!-- SHOP -->
+<div id="shop">
+
+<header>🔥 SHOP BLOX FRUITS 🔥</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Acc VIP</h3>
+<div class="price">50,000 VNĐ</div>
+<p>Username: hshdvbd92</p>
+<p>Password: ******</p>
+
+<button class="buy" onclick="buy('hshdvbd92')">Mua ngay</button>
+<button class="copy" onclick="copy('hshdvbd92')">Copy username</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* TÀI KHOẢN LOGIN SHOP */
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "123456";
+
+function login(){
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+
+    if(u === ADMIN_USER && p === ADMIN_PASS){
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("shop").style.display = "block";
+    } else {
+        alert("Sai tài khoản hoặc mật khẩu!");
+    }
+}
+
+function buy(name){
+    alert("Bạn chọn acc: " + name + "\\nLiên hệ admin để nhận thông tin!");
+}
+
+function copy(text){
+    navigator.clipboard.writeText(text);
+    alert("Đã copy: " + text);
+}
+</script>
+
+</body>
+</html>
